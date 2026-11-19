@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/industry-b47c2302-d47d-4ae3-89c6-afa136f1c64d/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="_ds/industry-b47c2302-d47d-4ae3-89c6-afa136f1c64d/_ds_bundle.js"></script>
+<style>
+:root{--color-bg:#FAF7F3;--color-surface:#F4ECE1;--color-text:#2B2226;--color-accent:#5E1A26;--color-accent-2:#B8925A;--color-divider:color-mix(in srgb,#2B2226 16%,transparent);
+--color-accent-100:#F7ECEE;--color-accent-200:#EDD3D7;--color-accent-300:#DDAEB5;--color-accent-400:#C27F89;--color-accent-500:#5E1A26;--color-accent-600:#4C1420;--color-accent-700:#3D0F19;--color-accent-800:#2E0B13;--color-accent-900:#22080E;
+--color-accent-2-100:#F8F1E6;--color-accent-2-200:#EEDFC6;--color-accent-2-300:#DEC59D;--color-accent-2-400:#CBAA78;--color-accent-2-500:#B8925A;--color-accent-2-600:#9A7743;--color-accent-2-700:#7A5D33;--color-accent-2-800:#5A4426;--color-accent-2-900:#3D2E1A;
+--font-heading:"Barlow Condensed","Pretendard",system-ui,sans-serif;--font-body:"Barlow","Pretendard",system-ui,sans-serif;}
+body{margin:0;background:#FAF7F3;color:#2B2226;word-break:keep-all}
+a{color:#5E1A26}a:hover{color:#4C1420}
+@keyframes bmSlide{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes bmFade{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:var(--color-bg)">
+
+<header style="position:sticky;top:0;z-index:30;background:var(--color-bg);border-bottom:1px solid var(--color-divider)">
+  <div style="max-width:1200px;margin:0 auto;padding:14px 20px 8px;display:flex;align-items:center;gap:12px">
+    <a href="#" onClick="{{ goHome }}" style="display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--color-text);margin-right:auto;flex:none;white-space:nowrap">
+      <span style="font-family:var(--font-heading);font-weight:600;font-size:26px;white-space:nowrap;letter-spacing:0.02em;color:var(--color-accent)">BELLA MATCH</span>
+      <span style="font-size:12px;color:var(--color-accent-2-700)">벨라매치</span>
+    </a>
+    <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
+      <a href="#" onClick="{{ openLogin }}" style="font-size:14px;text-decoration:none;color:var(--color-text)">로그인</a>
+      <a href="#" onClick="{{ openSignup }}" style="font-size:14px;text-decoration:none;color:var(--color-text)">회원가입</a>
+    </sc-if>
+    <sc-if value="{{ loggedIn }}">
+      <a href="#" onClick="{{ openMy }}" style="display:flex;align-items:center;gap:6px;font-size:14px;text-decoration:none;color:var(--color-text)">
+        <svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>{{ userName }}님</span>
+      </a>
+    </sc-if>
+    <button class="btn btn-secondary" onClick="{{ openCart }}" style="position:relative;gap:6px;min-height:38px">
+      <svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>장바구니</span>
+      <span style="min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;background:var(--color-accent);color:var(--color-bg);font-size:12px;font-family:var(--font-body)">{{ cartCount }}</span>
+    </button>
+  </div>
+  <nav style="max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;gap:24px;overflow-x:auto;white-space:nowrap">
+    <a href="#" onClick="{{ goItaly }}" style="padding:10px 0;text-decoration:none;font-size:15px;font-weight:600;color:var(--color-text);border-bottom:2px solid {{ navBorder.italy }}">이탈리아관</a>
+    <a href="#" onClick="{{ goFrance }}" style="padding:10px 0;text-decoration:none;font-size:15px;color:color-mix(in srgb,var(--color-text) 60%,transparent);display:flex;align-items:center;gap:6px;border-bottom:2px solid {{ navBorder.france }}">프랑스관 <span class="tag tag-accent-2" style="padding:1px 6px;font-size:10px">오픈 예정</span></a>
+    <a href="#" onClick="{{ goAustralia }}" style="padding:10px 0;text-decoration:none;font-size:15px;color:color-mix(in srgb,var(--color-text) 60%,transparent);display:flex;align-items:center;gap:6px;border-bottom:2px solid {{ navBorder.australia }}">호주관 <span class="tag tag-accent-2" style="padding:1px 6px;font-size:10px">오픈 예정</span></a>
+  </nav>
+</header>
+
+<main style="flex:1">
+
+<sc-if value="{{ v.home }}" hint-placeholder-val="{{ true }}">
+  <section data-screen-label="Home" style="background:#5E1A26;color:#F4ECE1">
+    <div style="max-width:1200px;margin:0 auto;padding:56px 20px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="font-family:var(--font-heading);letter-spacing:0.16em;font-size:13px;color:#DEC59D">TONIGHT'S MATCH · No.01</div>
+        <h1 style="margin:0;font-size:clamp(38px,6vw,64px);line-height:1.12;color:#FAF7F3;text-wrap:balance">오늘 저녁,<br>고민은 저희가 할게요</h1>
+        <p style="margin:0;font-size:17px;line-height:1.7;max-width:460px;color:#F4ECE1">고르지 마세요, 맞춰드릴게요. 밀키트 하나만 고르면 어울리는 와인과 안주를 전문가가 짝지어 드려요.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+          <button class="btn blueprint" onClick="{{ openHeroMatch }}" style="background:#F4ECE1;color:#5E1A26;border-color:#F4ECE1;font-size:16px;padding:12px 20px;white-space:nowrap">
+            <i class="corner tl" style="color:#DEC59D"></i><i class="corner tr" style="color:#DEC59D"></i><i class="corner bl" style="color:#DEC59D"></i><i class="corner br" style="color:#DEC59D"></i>
+            첫 번째 매치 담기
+          </button>
+          <button class="btn" onClick="{{ goItaly }}" style="color:#F4ECE1;border-color:rgba(244,236,225,0.4);font-size:16px;padding:12px 20px;white-space:nowrap">이탈리아관 둘러보기</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#EEDFC6">
+          <svg viewBox="0 0 24 24" width="18" height="18" style="flex:none;fill:none;stroke:#DEC59D;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>모든 페어링은 <b style="color:#FAF7F3">양식조리기능사 + WSET Level 2</b> 자격자가 직접 맞춰요</span>
+        </div>
+      </div>
+      <div class="blueprint" style="border-color:rgba(244,236,225,0.35);padding:22px;display:flex;flex-direction:column;gap:18px">
+        <i class="corner tl" style="color:#DEC59D"></i><i class="corner tr" style="color:#DEC59D"></i><i class="corner bl" style="color:#DEC59D"></i><i class="corner br" style="color:#DEC59D"></i>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="aspect-ratio:1;background:#EFD9A7;display:grid;place-items:center;font-size:64px">🍝</div>
+            <div><div style="font-size:12px;color:#DEC59D">밀키트</div><div style="font-weight:600;font-size:17px;color:#FAF7F3">정통 까르보나라</div></div>
+          </div>
+          <div style="font-family:var(--font-heading);font-size:40px;color:#DEC59D">×</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="aspect-ratio:1;background:#EDE3B8;display:grid;place-items:center;font-size:64px">🥂</div>
+            <div><div style="font-size:12px;color:#DEC59D">화이트 와인</div><div style="font-weight:600;font-size:17px;color:#FAF7F3">소아베</div></div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:15px;line-height:1.65;color:#F4ECE1;border-top:1px solid rgba(244,236,225,0.25);padding-top:14px">“크리미한 노른자와 짭짤한 페코리노를 산도 있는 화이트가 깔끔하게 정리해요.”</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#EEDFC6;flex-wrap:wrap;gap:6px">
+          <span style="flex:1 1 160px;min-width:0">2인 기준 · 와인은 매장 픽업</span>
+          <span style="font-family:var(--font-heading);font-size:24px;color:#FAF7F3">39,900원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:56px 20px 8px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px">
+      <div>
+        <div style="font-family:var(--font-heading);letter-spacing:0.14em;font-size:13px;color:var(--color-accent-2-700)">THIS WEEK</div>
+        <h2 style="margin:4px 0 0;font-size:32px">이번 주 매치</h2>
+      </div>
+      <a href="#" onClick="{{ goItaly }}" style="font-size:14px">이탈리아관 전체 보기 →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px">
+      <sc-for list="{{ matches }}" as="mt" hint-placeholder-count="4">
+        <button onClick="{{ mt.open }}" class="blueprint" style="all:unset;box-sizing:border-box;position:relative;border:1px solid var(--color-divider);cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:12px" style-hover="background:#F4ECE1">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="aspect-ratio:1;background:{{ mt.a.color }};display:grid;place-items:center;font-size:40px">{{ mt.a.emoji }}</div>
+            <div style="aspect-ratio:1;background:{{ mt.b.color }};display:grid;place-items:center;font-size:40px">{{ mt.b.emoji }}</div>
+          </div>
+          <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.12em;color:var(--color-accent-2-700)">MATCH {{ mt.no }}</div>
+          <div style="font-weight:600;font-size:17px;margin-top:-6px">{{ mt.a.name }} × {{ mt.b.name }}</div>
+          <div style="font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 75%,transparent)">{{ mt.reason }}</div>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:56px 20px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--color-divider);border-left:1px solid var(--color-divider)">
+      <div style="padding:24px;border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:var(--font-heading);font-size:36px;color:var(--color-accent-2)">01</div>
+        <h3 style="margin:0;font-size:21px">메뉴만 고르세요</h3>
+        <p style="margin:0;font-size:14px;line-height:1.7">오늘 먹고 싶은 밀키트나 안주를 담으면 바로 장바구니로 가지 않아요.</p>
+      </div>
+      <div style="padding:24px;border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:var(--font-heading);font-size:36px;color:var(--color-accent-2)">02</div>
+        <h3 style="margin:0;font-size:21px">어울리는 짝을 제안해요</h3>
+        <p style="margin:0;font-size:14px;line-height:1.7">요리는 양식조리기능사가, 와인은 WSET Level 2 자격자가 함께 보고 이유까지 한 줄로 알려드려요.</p>
+      </div>
+      <div style="padding:24px;border-right:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:var(--font-heading);font-size:36px;color:var(--color-accent-2)">03</div>
+        <h3 style="margin:0;font-size:21px">밀키트는 택배, 와인은 픽업</h3>
+        <p style="margin:0;font-size:14px;line-height:1.7">와인은 택배 배송이 안 돼요. 스마트오더 후 가까운 제휴 매장에서 신분증 확인 뒤 받아가세요.</p>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.italy }}">
+  <section data-screen-label="Italy" style="max-width:1200px;margin:0 auto;padding:40px 20px 64px">
+    <div style="font-family:var(--font-heading);letter-spacing:0.16em;font-size:13px;color:var(--color-accent-2-700)">ITALIA</div>
+    <h1 style="margin:4px 0 6px;font-size:40px">이탈리아관</h1>
+    <p style="margin:0 0 24px;font-size:15px;color:color-mix(in srgb,var(--color-text) 72%,transparent)">로마의 까르보나라부터 에밀리아의 람브루스코까지. 와인은 전부 Tenuta della Luna 셀렉션이에요.</p>
+    <div style="display:flex;border-bottom:1px solid var(--color-divider);margin-bottom:24px;overflow-x:auto">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.pick }}" style="all:unset;cursor:pointer;padding:12px 20px;font-size:16px;font-weight:600;white-space:nowrap;color:{{ t.color }};border-bottom:2px solid {{ t.border }};margin-bottom:-1px">{{ t.label }} <span style="font-weight:400;font-size:13px">{{ t.count }}</span></button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ isWineTab }}">
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin-bottom:24px;background:var(--color-accent-2-100);font-size:14px;line-height:1.6">
+        <svg viewBox="0 0 24 24" width="20" height="20" style="flex:none;margin-top:1px;fill:none;stroke:var(--color-accent-2-700);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path><path d="M9 22v-6h6v6"></path></svg>
+        <span><b>와인은 스마트오더 → 제휴 매장 픽업으로만 구매할 수 있어요.</b> 휴대폰 본인인증을 마친 만 19세 이상 회원 전용이며, 픽업 때 실물 신분증을 확인해요.</span>
+      </div>
+    </sc-if>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:28px 24px">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+        <div class="blueprint" style="display:flex;flex-direction:column">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <button onClick="{{ p.open }}" style="all:unset;cursor:pointer;position:relative;aspect-ratio:4/3;background:{{ p.color }};display:grid;place-items:center;font-size:60px">
+            <span>{{ p.emoji }}</span>
+            <sc-if value="{{ p.isWine }}">
+              <span style="position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;background:#FAF7F3;color:#5E1A26;font-size:11px;font-weight:600;font-family:var(--font-body)">매장 픽업 전용</span>
+              <span style="position:absolute;bottom:10px;right:12px;font-family:var(--font-heading);font-size:11px;letter-spacing:0.12em;color:{{ p.ink }}">TENUTA DELLA LUNA</span>
+            </sc-if>
+          </button>
+          <div style="padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1">
+            <div style="font-size:12px;color:var(--color-accent-2-700)">{{ p.sub }}</div>
+            <div style="font-weight:600;font-size:17px">{{ p.name }}</div>
+            <div style="font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 72%,transparent);flex:1">{{ p.desc }}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">
+              <span style="font-family:var(--font-heading);font-size:22px">{{ p.priceLabel }}</span>
+              <sc-if value="{{ p.canBuy }}" hint-placeholder-val="{{ true }}">
+                <button class="btn btn-primary" onClick="{{ p.open }}" style="padding:8px 16px">담기</button>
+              </sc-if>
+              <sc-if value="{{ p.blocked }}">
+                <button class="btn btn-secondary" disabled style="padding:8px 10px;font-size:12px">만 19세 이상 구매 가능</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.soon }}">
+  <section data-screen-label="Coming soon" style="max-width:720px;margin:0 auto;padding:96px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <span class="tag tag-accent-2">오픈 예정</span>
+    <h1 style="margin:0;font-size:44px">{{ soon.title }}</h1>
+    <p style="margin:0;font-size:16px;line-height:1.7;color:color-mix(in srgb,var(--color-text) 72%,transparent)">{{ soon.line }}</p>
+    <button class="btn btn-secondary" onClick="{{ goItaly }}" style="margin-top:10px;padding:10px 18px">지금은 이탈리아관 보기</button>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.login }}">
+  <section data-screen-label="Login" style="max-width:440px;margin:0 auto;padding:56px 20px 72px;display:flex;flex-direction:column;gap:18px">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:38px">로그인</h1>
+      <p style="margin:0;font-size:14px;color:color-mix(in srgb,var(--color-text) 72%,transparent)">밀키트·안주는 로그인 없이도 담을 수 있어요.</p>
+    </div>
+    <sc-if value="{{ hasPending }}">
+      <div style="padding:14px 16px;background:var(--color-accent-100);color:var(--color-accent-800);font-size:14px;line-height:1.6">
+        <b>와인은 성인 인증된 회원만 구매할 수 있어요.</b><br>로그인하면 담으려던 <b>{{ pendingLabel }}</b>을(를) 이어서 담아드려요.
+      </div>
+    </sc-if>
+    <div class="field"><label>휴대폰 번호</label><input class="input" inputMode="numeric" placeholder="숫자만 입력" value="{{ lf.phone }}" onChange="{{ h.lfPhone }}" style="min-height:44px"></div>
+    <div class="field"><label>비밀번호</label><input class="input" type="password" value="{{ lf.pw }}" onChange="{{ h.lfPw }}" onKeyDown="{{ loginKey }}" style="min-height:44px"></div>
+    <sc-if value="{{ lf.err }}"><div style="font-size:13px;color:var(--color-accent)">{{ lf.err }}</div></sc-if>
+    <button class="btn btn-primary blueprint" onClick="{{ doLogin }}" style="min-height:48px;font-size:16px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>로그인</button>
+    <div style="display:flex;justify-content:center;gap:6px;font-size:14px">아직 회원이 아니라면 <a href="#" onClick="{{ openSignup }}">휴대폰 본인인증으로 가입</a></div>
+    <div class="blueprint" style="padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:8px">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.12em;color:var(--color-accent-2-700)">시연용 데모 계정</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn btn-secondary" onClick="{{ demoAdult }}" style="flex-direction:column;gap:2px;padding:10px;min-height:52px"><span>성인 회원</span><span style="font-family:var(--font-body);font-weight:400;font-size:11px">김벨라 · 만 28세</span></button>
+        <button class="btn btn-secondary" onClick="{{ demoMinor }}" style="flex-direction:column;gap:2px;padding:10px;min-height:52px"><span>미성년 회원</span><span style="font-family:var(--font-body);font-weight:400;font-size:11px">이하늘 · 만 17세</span></button>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.signup }}">
+  <section data-screen-label="Signup" style="max-width:480px;margin:0 auto;padding:56px 20px 72px;display:flex;flex-direction:column;gap:18px">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:38px">회원가입</h1>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 72%,transparent)">휴대폰 본인인증으로 1분이면 끝나요. 신분증 사진은 받지 않아요.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:13px;letter-spacing:0.1em;color:var(--color-accent-2-700)">STEP 1 · 휴대폰 본인인증</div>
+    <div class="field"><label>이름</label><input class="input" value="{{ su.name }}" onChange="{{ h.suName }}" placeholder="실명" style="min-height:44px"></div>
+    <div class="field"><label>생년월일</label><input class="input" type="date" max="{{ todayISO }}" value="{{ su.birth }}" onChange="{{ h.suBirth }}" style="min-height:44px"></div>
+    <div class="field">
+      <label>휴대폰 번호</label>
+      <div style="display:flex;gap:8px">
+        <select class="input" value="{{ su.carrier }}" onChange="{{ h.suCarrier }}" style="width:110px;flex:none;min-height:44px"><option>SKT</option><option>KT</option><option>LG U+</option><option>알뜰폰</option></select>
+        <input class="input" inputMode="numeric" value="{{ su.phone }}" onChange="{{ h.suPhone }}" placeholder="01012345678" style="min-height:44px">
+      </div>
+    </div>
+    <button class="btn btn-secondary" onClick="{{ sendCode }}" disabled="{{ suLocked }}" style="min-height:44px;font-size:15px">{{ sendLabel }}</button>
+    <sc-if value="{{ smsShown }}">
+      <div class="blueprint" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--color-surface)">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="font-size:13px;line-height:1.5"><div style="font-size:11px;color:var(--color-accent-2-700)">문자 미리보기 (시연용)</div>[벨라매치] 인증번호 <b>{{ su.code }}</b>을 입력해주세요.</div>
+        <button class="btn btn-ghost" onClick="{{ autoFill }}" style="font-size:13px;flex:none">자동 입력</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ codeStage }}">
+      <div class="field">
+        <label>인증번호 6자리 <span style="color:var(--color-accent);margin-left:6px">{{ remainLabel }}</span></label>
+        <div style="display:flex;gap:8px">
+          <input class="input" inputMode="numeric" maxLength="6" value="{{ su.input }}" onChange="{{ h.suInput }}" placeholder="● ● ● ● ● ●" style="min-height:44px;letter-spacing:0.4em;font-size:18px">
+          <button class="btn btn-primary" onClick="{{ verifyCode }}" style="flex:none;min-height:44px;padding:0 18px">확인</button>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ su.verified }}">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:var(--color-accent-2-100);font-size:14px;line-height:1.6">
+        <svg viewBox="0 0 24 24" width="20" height="20" style="flex:none;margin-top:1px;fill:none;stroke:var(--color-accent-2-700);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <div><b>본인인증 완료 · 만 {{ suAge }}세</b><br>{{ ageNote }}</div>
+      </div>
+      <div style="font-family:var(--font-heading);font-size:13px;letter-spacing:0.1em;color:var(--color-accent-2-700);margin-top:6px">STEP 2 · 계정 만들기</div>
+      <div class="field"><label>비밀번호 (4자 이상)</label><input class="input" type="password" value="{{ su.pw }}" onChange="{{ h.suPw }}" style="min-height:44px"></div>
+      <label style="display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer"><input type="checkbox" checked="{{ su.agree }}" onChange="{{ h.suAgree }}" style="width:18px;height:18px;accent-color:#5E1A26">[필수] 이용약관 및 개인정보 수집·이용 동의</label>
+    </sc-if>
+    <sc-if value="{{ su.err }}"><div style="font-size:13px;color:var(--color-accent)">{{ su.err }}</div></sc-if>
+    <button class="btn btn-primary blueprint" onClick="{{ doSignup }}" disabled="{{ signupDisabled }}" style="min-height:48px;font-size:16px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>가입하기</button>
+    <p style="margin:0;font-size:12px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 62%,transparent)">만 19세 미만도 가입할 수 있지만 와인은 구매할 수 없어요. 와인 픽업 시 매장에서 실물 신분증으로 한 번 더 확인해요.</p>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.cart }}">
+  <section data-screen-label="Cart" style="max-width:1200px;margin:0 auto;padding:40px 20px 72px">
+    <h1 style="margin:0 0 24px;font-size:40px">장바구니</h1>
+    <sc-if value="{{ cartEmpty }}">
+      <div class="blueprint" style="padding:56px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="font-size:17px;font-weight:600">아직 담은 상품이 없어요</div>
+        <button class="btn btn-primary" onClick="{{ goItaly }}" style="padding:10px 18px">이탈리아관 보러 가기</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ cartFilled }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start">
+        <div class="blueprint" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+            <h3 style="margin:0;font-size:22px">택배 배송</h3><span style="font-size:13px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">밀키트 · 안주</span>
+          </div>
+          <sc-if value="{{ shipEmpty }}"><div style="padding:20px 0;font-size:14px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">택배로 받을 상품이 없어요.</div></sc-if>
+          <sc-for list="{{ shipItems }}" as="it" hint-placeholder-count="2">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--color-divider)">
+              <div style="width:56px;height:56px;flex:none;background:{{ it.color }};display:grid;place-items:center;font-size:28px">{{ it.emoji }}</div>
+              <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">{{ it.name }}</div><div style="font-size:13px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">{{ it.priceLabel }}</div></div>
+              <div style="display:flex;align-items:center;border:1px solid var(--color-divider)">
+                <button onClick="{{ it.dec }}" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center">−</button>
+                <span style="min-width:24px;text-align:center;font-size:14px">{{ it.qty }}</span>
+                <button onClick="{{ it.inc }}" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center">+</button>
+              </div>
+              <button onClick="{{ it.remove }}" aria-label="삭제" style="all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;color:color-mix(in srgb,var(--color-text) 55%,transparent)">✕</button>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--color-divider);padding-top:12px;font-size:14px">
+            <div style="display:flex;justify-content:space-between"><span>상품 금액</span><span>{{ shipSubLabel }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>배송비</span><span>{{ shipFeeLabel }}</span></div>
+            <div style="font-size:12px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">4만원 이상 무료배송 · 오후 3시 전 주문 시 다음 날 도착 (냉장)</div>
+          </div>
+        </div>
+
+        <div class="blueprint" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path><path d="M9 22v-6h6v6"></path></svg>
+            <h3 style="margin:0;font-size:22px">매장 픽업</h3><span style="font-size:13px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">와인 · 스마트오더</span>
+          </div>
+          <sc-if value="{{ pickEmpty }}"><div style="padding:20px 0;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 62%,transparent)">픽업할 와인이 없어요. 와인은 택배로 보낼 수 없어 제휴 매장에서 받아가는 방식이에요.</div></sc-if>
+          <sc-for list="{{ pickItems }}" as="it" hint-placeholder-count="1">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--color-divider)">
+              <div style="width:56px;height:56px;flex:none;background:{{ it.color }};display:grid;place-items:center;font-size:28px">{{ it.emoji }}</div>
+              <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">{{ it.name }}</div><div style="font-size:13px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">{{ it.priceLabel }} · 매장 픽업 전용</div></div>
+              <div style="display:flex;align-items:center;border:1px solid var(--color-divider)">
+                <button onClick="{{ it.dec }}" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center">−</button>
+                <span style="min-width:24px;text-align:center;font-size:14px">{{ it.qty }}</span>
+                <button onClick="{{ it.inc }}" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center">+</button>
+              </div>
+              <button onClick="{{ it.remove }}" aria-label="삭제" style="all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;color:color-mix(in srgb,var(--color-text) 55%,transparent)">✕</button>
+            </div>
+          </sc-for>
+          <sc-if value="{{ pickFilled }}">
+            <div style="border-top:1px solid var(--color-divider);padding-top:14px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-weight:600;font-size:15px">픽업 매장 선택</div>
+              <sc-for list="{{ stores }}" as="s" hint-placeholder-count="3">
+                <label style="display:flex;gap:12px;align-items:flex-start;padding:12px;cursor:pointer;border:1px solid {{ s.border }};background:{{ s.bg }}">
+                  <span class="radio" style="margin-top:2px"><input type="radio" name="store" checked="{{ s.checked }}" onChange="{{ s.pick }}"><span class="dot"></span></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;flex:1">
+                    <span style="font-weight:600;font-size:14px">{{ s.name }}</span>
+                    <span style="font-size:12px;color:color-mix(in srgb,var(--color-text) 65%,transparent)">{{ s.addr }} · {{ s.hours }}</span>
+                    <span style="font-size:11px;color:var(--color-accent-2-700)">주류 소매업 면허 보유 제휴 매장</span>
+                  </span>
+                </label>
+              </sc-for>
+              <div style="font-weight:600;font-size:15px;margin-top:6px">픽업 날짜</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px">
+                <sc-for list="{{ dates }}" as="d" hint-placeholder-count="7">
+                  <button class="{{ d.cls }}" onClick="{{ d.pick }}" style="flex-direction:column;gap:0;padding:8px 4px;min-height:48px"><span>{{ d.label }}</span><span style="font-family:var(--font-body);font-weight:400;font-size:11px">{{ d.dow }}</span></button>
+                </sc-for>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;margin-top:6px"><span>와인 금액 (매장 결제분)</span><span>{{ pickSubLabel }}</span></div>
+              <div style="padding:12px 14px;background:var(--color-surface);font-size:12px;line-height:1.65">와인의 판매자는 주류 소매업 면허를 보유한 제휴 매장이며, 벨라매치는 주문을 매장에 연결해주는 역할만 해요. 픽업 시 실물 신분증을 확인해요.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:flex-end;border-top:1px solid var(--color-divider);padding-top:20px">
+        <sc-if value="{{ cartErr }}"><span style="font-size:14px;color:var(--color-accent);margin-right:auto">{{ cartErr }}</span></sc-if>
+        <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:14px">총 결제 예정</span><span style="font-family:var(--font-heading);font-size:32px;color:var(--color-accent)">{{ totalLabel }}</span></div>
+        <button class="btn btn-primary blueprint" onClick="{{ placeOrder }}" style="min-height:52px;padding:0 32px;font-size:17px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>주문하기 (모의 결제)</button>
+      </div>
+    </sc-if>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.done }}">
+  <section data-screen-label="Order complete" style="max-width:640px;margin:0 auto;padding:56px 20px 72px;display:flex;flex-direction:column;gap:20px">
+    <div style="width:56px;height:56px;display:grid;place-items:center;background:var(--color-accent)">
+      <svg viewBox="0 0 24 24" width="28" height="28" style="fill:none;stroke:#FAF7F3;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg>
+    </div>
+    <div>
+      <h1 style="margin:0 0 6px;font-size:40px">주문이 완료됐어요</h1>
+      <div style="font-size:14px;color:color-mix(in srgb,var(--color-text) 65%,transparent)">주문번호 {{ order.no }}</div>
+    </div>
+    <sc-if value="{{ order.hasPick }}">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:18px;background:#5E1A26;color:#FAF7F3">
+        <svg viewBox="0 0 24 24" width="28" height="28" style="flex:none;fill:none;stroke:#DEC59D;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M16 10h2"></path><path d="M16 14h2"></path><circle cx="9" cy="11" r="2"></circle><path d="M6.17 15a3 3 0 0 1 5.66 0"></path></svg>
+        <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:18px">와인 픽업 시 실물 신분증 확인이 필요해요</b><span style="font-size:14px;line-height:1.6;color:#F4ECE1">주민등록증·운전면허증·여권 중 하나를 꼭 챙겨주세요. 확인이 안 되면 와인을 받을 수 없어요.</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ order.hasShip }}">
+      <div class="blueprint" style="padding:18px;display:flex;flex-direction:column;gap:8px">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="font-weight:600;font-size:16px">택배 배송 · 내일 도착 예정</div>
+        <sc-for list="{{ order.ship }}" as="l" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ l.name }} × {{ l.qty }}</span><span>{{ l.sum }}</span></div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ order.hasPick }}">
+      <div class="blueprint" style="padding:18px;display:flex;flex-direction:column;gap:8px">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="font-weight:600;font-size:16px">매장 픽업 · {{ order.dateLabel }}</div>
+        <div style="font-size:13px;color:color-mix(in srgb,var(--color-text) 65%,transparent)">{{ order.storeName }} · {{ order.storeAddr }}</div>
+        <sc-for list="{{ order.pick }}" as="l" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ l.name }} × {{ l.qty }}</span><span>{{ l.sum }}</span></div></sc-for>
+        <div style="font-size:12px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 65%,transparent);border-top:1px solid var(--color-divider);padding-top:8px">와인의 판매자는 주류 소매업 면허를 보유한 {{ order.storeName }}이며, 벨라매치는 주문을 연결해드렸어요.</div>
+      </div>
+    </sc-if>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:15px"><span>총 결제 금액 (모의)</span><span style="font-family:var(--font-heading);font-size:28px;color:var(--color-accent)">{{ order.totalLabel }}</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <sc-if value="{{ loggedIn }}"><button class="btn btn-primary" onClick="{{ openMy }}" style="min-height:44px;padding:0 20px">마이페이지에서 확인</button></sc-if>
+      <button class="btn btn-secondary" onClick="{{ goItaly }}" style="min-height:44px;padding:0 20px">계속 쇼핑하기</button>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ v.my }}">
+  <section data-screen-label="My page" style="max-width:1000px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--font-heading);letter-spacing:0.14em;font-size:13px;color:var(--color-accent-2-700)">MY PAGE</div>
+        <h1 style="margin:4px 0 8px;font-size:38px">{{ userName }}님의 저녁</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="tag tag-accent">휴대폰 본인인증 완료</span>
+          <span class="tag tag-accent-2">{{ adultTag }}</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary" onClick="{{ logout }}" style="padding:8px 14px">로그아웃</button>
+    </div>
+
+    <sc-if value="{{ isMinor }}">
+      <div style="padding:14px 16px;background:var(--color-surface);font-size:14px;line-height:1.6">만 19세 미만 회원은 와인을 구매할 수 없어요. 밀키트와 안주는 언제든 담을 수 있어요.</div>
+    </sc-if>
+
+    <sc-if value="{{ isAdult }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2 style="margin:0;font-size:28px">와인 구매 기록</h2>
+            <p style="margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--color-text) 68%,transparent)">한 병을 다 못 마셨다면, 남은 와인에 맞는 안주와 간단 메뉴를 알려드려요.</p>
+          </div>
+          <button class="btn btn-secondary" onClick="{{ previewNotify }}" disabled="{{ noWines }}" style="gap:8px;padding:10px 14px">
+            <svg viewBox="0 0 24 24" width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            2~3일 후 알림 미리보기
+          </button>
+        </div>
+        <sc-if value="{{ noWines }}"><div style="padding:24px;border:1px dashed var(--color-divider);font-size:14px;text-align:center">아직 와인 구매 기록이 없어요.</div></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px">
+          <sc-for list="{{ wineHistory }}" as="w" hint-placeholder-count="2">
+            <div class="blueprint" style="display:flex;gap:14px;padding:14px;align-items:center">
+              <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+              <div style="width:64px;height:80px;flex:none;background:{{ w.color }};display:grid;place-items:center;font-size:30px">{{ w.emoji }}</div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0">
+                <div style="font-weight:600;font-size:16px">{{ w.name }}</div>
+                <div style="font-size:12px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">{{ w.date }} · {{ w.store }}</div>
+                <button class="btn btn-primary" onClick="{{ w.rescue }}" style="align-self:flex-start;margin-top:4px;padding:6px 12px;font-size:13px">남은 와인 구제</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:28px">이번 주문 내역</h2>
+      <sc-if value="{{ noOrders }}"><div style="font-size:14px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">이번 방문에서 주문한 내역이 없어요.</div></sc-if>
+      <sc-for list="{{ myOrders }}" as="o" hint-placeholder-count="1">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--color-divider);font-size:14px">
+          <span><b>{{ o.no }}</b> · {{ o.summary }}</span><span>{{ o.totalLabel }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+</main>
+
+<footer style="background:#2B2226;color:#F4ECE1">
+  <div style="max-width:1200px;margin:0 auto;padding:40px 20px 28px;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:var(--font-heading);font-size:22px;letter-spacing:0.02em;color:#DEC59D">BELLA MATCH</span><span style="font-size:13px">고르지 마세요, 맞춰드릴게요</span></div>
+      <span style="font-size:12px;color:#CFC3B8">페어링 · 양식조리기능사 / WSET Level 2 Award in Wines</span>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.75;color:#E5DAD0;max-width:860px">벨라매치는 통신판매중개자로서 와인 주문을 주류 소매업 면허를 보유한 제휴 매장에 연결합니다. 와인의 판매자는 각 제휴 매장이며, 와인은 택배로 배송되지 않고 스마트오더 후 매장 픽업으로만 받을 수 있습니다. 청소년에게 주류를 판매하지 않습니다.</p>
+    <div style="font-size:12px;color:#CFC3B8">상호 벨라매치(가상) · 와이너리 Tenuta della Luna(가상 브랜드) · 지나친 음주는 건강에 해롭습니다</div>
+    <div style="border:1px solid rgba(222,197,157,0.5);padding:12px 14px;font-size:13px;color:#FAF7F3">본 사이트는 대학 과제용 시연 사이트이며 실제 판매·결제·본인인증이 이루어지지 않습니다</div>
+  </div>
+</footer>
+
+<sc-if value="{{ m.pair }}">
+  <div class="dialog-backdrop" onClick="{{ closeModal }}" style="z-index:50">
+    <div class="dialog blueprint" onClick="{{ stop }}" style="width:min(540px,100%);max-height:calc(100vh - 32px);background:var(--color-bg);padding:0;gap:0">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div style="overflow-y:auto;padding:22px 22px 8px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.14em;color:var(--color-accent-2-700)">PAIRING NOTE</div>
+            <div class="dialog-title" style="font-size:26px;margin-top:2px">이 메뉴엔 이게 어울려요</div>
+          </div>
+          <button onClick="{{ closeModal }}" aria-label="닫기" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:16px">✕</button>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;padding:12px;background:var(--color-surface)">
+          <div style="width:52px;height:52px;flex:none;background:{{ pair.main.color }};display:grid;place-items:center;font-size:26px">{{ pair.main.emoji }}</div>
+          <div style="flex:1"><div style="font-size:11px;color:var(--color-accent-2-700)">선택한 상품</div><div style="font-weight:600">{{ pair.main.name }}</div></div>
+          <div style="font-size:14px">{{ pair.main.priceLabel }}</div>
+        </div>
+        <sc-for list="{{ pair.items }}" as="pi" hint-placeholder-count="2">
+          <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--color-divider)">
+            <div style="width:52px;height:52px;flex:none;background:{{ pi.color }};display:grid;place-items:center;font-size:26px">{{ pi.emoji }}</div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:600">+ {{ pi.name }}</span><sc-if value="{{ pi.isWine }}"><span class="tag tag-accent" style="padding:1px 6px;font-size:10px">매장 픽업 전용</span></sc-if><span style="font-size:13px;margin-left:auto">{{ pi.priceLabel }}</span></div>
+              <div style="font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 80%,transparent)">{{ pi.reason }}</div>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ pair.note }}"><div style="padding:10px 12px;background:var(--color-accent-100);color:var(--color-accent-800);font-size:13px;line-height:1.55">{{ pair.note }}</div></sc-if>
+        <div style="font-size:12px;color:color-mix(in srgb,var(--color-text) 60%,transparent)">— 벨라매치 페어링팀 · 양식조리기능사 + WSET Level 2</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:14px 22px 22px;border-top:1px solid var(--color-divider)">
+        <button class="btn btn-secondary" onClick="{{ pairSkip }}" style="min-height:48px;flex-direction:column;gap:0"><span>건너뛰기</span><span style="font-family:var(--font-body);font-weight:400;font-size:11px">이 상품만 담기</span></button>
+        <button class="btn btn-primary" onClick="{{ pairAll }}" style="min-height:48px;flex-direction:column;gap:0;font-size:16px"><span>같이 담기</span><span style="font-family:var(--font-body);font-weight:400;font-size:11px">{{ pair.totalLabel }}</span></button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ m.gate }}">
+  <div class="dialog-backdrop" onClick="{{ closeModal }}" style="z-index:50">
+    <div class="dialog blueprint" onClick="{{ stop }}" style="background:var(--color-bg);padding:24px">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <svg viewBox="0 0 24 24" width="32" height="32" style="fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      <div class="dialog-title" style="font-size:24px">와인은 성인 인증된 회원만 구매할 수 있어요</div>
+      <div class="dialog-body" style="line-height:1.65">휴대폰 본인인증을 마친 만 19세 이상 회원만 와인을 담을 수 있어요. 로그인하면 지금 담으려던 상품을 그대로 이어서 담아드릴게요.</div>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" onClick="{{ closeModal }}" style="min-height:44px;padding:0 16px">다음에</button>
+        <button class="btn btn-primary" onClick="{{ gateLogin }}" style="min-height:44px;padding:0 20px">로그인하러 가기</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ m.rescue }}">
+  <div class="dialog-backdrop" onClick="{{ closeModal }}" style="z-index:50">
+    <div class="dialog blueprint" onClick="{{ stop }}" style="width:min(560px,100%);max-height:calc(100vh - 32px);background:var(--color-bg);padding:0;gap:0">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div style="overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.14em;color:var(--color-accent-2-700)">LEFTOVER RESCUE</div>
+            <div class="dialog-title" style="font-size:26px;margin-top:2px">남은 {{ rescue.wine.name }} 구제 플랜</div>
+          </div>
+          <button onClick="{{ closeModal }}" aria-label="닫기" style="all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:16px">✕</button>
+        </div>
+        <div style="padding:10px 12px;background:var(--color-surface);font-size:13px;line-height:1.6">{{ rescue.tip }}</div>
+        <div style="font-weight:600;font-size:15px">곁들이면 좋은 안주</div>
+        <sc-for list="{{ rescue.snacks }}" as="rs" hint-placeholder-count="2">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:48px;height:48px;flex:none;background:{{ rs.color }};display:grid;place-items:center;font-size:24px">{{ rs.emoji }}</div>
+            <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">{{ rs.name }} <span style="font-weight:400;font-size:13px">{{ rs.priceLabel }}</span></div><div style="font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--color-text) 72%,transparent)">{{ rs.reason }}</div></div>
+            <button class="btn btn-secondary" onClick="{{ rs.add }}" style="flex:none;padding:6px 12px">담기</button>
+          </div>
+        </sc-for>
+        <div style="font-weight:600;font-size:15px;margin-top:4px">냉장고 털이 간단 메뉴</div>
+        <sc-for list="{{ rescue.menus }}" as="mn" hint-placeholder-count="2">
+          <div class="blueprint" style="padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">{{ mn.name }}</b><span style="font-size:12px;color:var(--color-accent-2-700)">{{ mn.time }}</span></div>
+            <div style="font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 75%,transparent)">{{ mn.how }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ notifyOn }}">
+  <div style="position:fixed;top:16px;right:16px;left:16px;z-index:60;display:flex;justify-content:flex-end;pointer-events:none">
+    <div class="blueprint" style="pointer-events:auto;width:min(380px,100%);background:#FAF7F3;box-shadow:var(--shadow-lg);padding:14px 16px;display:flex;flex-direction:column;gap:8px;animation:bmSlide .35s ease-out">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:color-mix(in srgb,var(--color-text) 62%,transparent)">
+        <span style="width:22px;height:22px;display:grid;place-items:center;background:#5E1A26;color:#DEC59D;font-family:var(--font-heading);font-size:13px">B</span>
+        <span>벨라매치 · {{ notify.when }}</span>
+        <span class="tag tag-accent-2" style="margin-left:auto;padding:1px 6px;font-size:10px">미리보기</span>
+      </div>
+      <div style="font-weight:600;font-size:16px;line-height:1.4">{{ notify.title }}</div>
+      <div style="font-size:13px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 78%,transparent)">{{ notify.body }}</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn btn-ghost" onClick="{{ closeNotify }}" style="padding:6px 10px">닫기</button>
+        <button class="btn btn-primary" onClick="{{ notifyOpen }}" style="padding:6px 14px">추천 보기</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toast }}">
+  <div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;background:#2B2226;color:#FAF7F3;font-size:14px;line-height:1.5;box-shadow:var(--shadow-lg);animation:bmFade .25s ease-out">{{ toast }}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PRODUCTS = [
+  {id:'carbonara',cat:'kit',name:'정통 까르보나라',sub:'Carbonara Romana · 2인분',price:15900,desc:'관찰레·페코리노 로마노·노른자·통후추. 마늘도 올리브오일도 없이 로마식 그대로.',emoji:'🍝',color:'#EFD9A7'},
+  {id:'bolognese',cat:'kit',name:'라구 볼로네제',sub:'Ragù alla Bolognese · 2인분',price:16900,desc:'소고기·돼지고기를 3시간 졸인 라구와 생면 탈리아텔레.',emoji:'🍖',color:'#C9694F'},
+  {id:'vongole',cat:'kit',name:'봉골레',sub:'Spaghetti alle Vongole · 2인분',price:17900,desc:'해감까지 끝낸 바지락, 화이트와인, 이탈리안 파슬리.',emoji:'🐚',color:'#DCE3D2'},
+  {id:'margherita',cat:'kit',name:'마르게리타 피자 키트',sub:'Pizza Margherita · 10인치 2판',price:14900,desc:'숙성 반죽, 산마르차노 토마토, 모차렐라, 생바질.',emoji:'🍕',color:'#E7B8A0'},
+  {id:'prosciutto',cat:'snack',name:'프로슈토',sub:'Prosciutto di Parma · 80g',price:9900,desc:'18개월 숙성 햄을 종이처럼 얇게 슬라이스.',emoji:'🥓',color:'#E8B4A8'},
+  {id:'parmigiano',cat:'snack',name:'파르미지아노 레지아노',sub:'24개월 숙성 · 150g',price:12900,desc:'바삭한 결정이 씹히는 치즈의 왕. 덩어리째 부숴 드세요.',emoji:'🧀',color:'#EBD5A3'},
+  {id:'olive',cat:'snack',name:'올리브 모둠',sub:'Castelvetrano · Taggiasca · 200g',price:7900,desc:'버터리한 초록 올리브와 작고 진한 블랙 올리브.',emoji:'🫒',color:'#B4B98A'},
+  {id:'bruschetta',cat:'snack',name:'브루스케타 키트',sub:'바게트 · 토마토 살사 · 4인분',price:8900,desc:'굽고 올리기만 하면 끝나는 식전 한 입.',emoji:'🍅',color:'#DE9A7C'},
+  {id:'soave',cat:'wine',name:'소아베',sub:'Soave DOC 2023 · 화이트 · 750ml',price:24000,desc:'복숭아와 흰 꽃 향, 산뜻한 산도의 베네토 화이트.',emoji:'🥂',color:'#EDE3B8',ink:'#7A5D33'},
+  {id:'chianti',cat:'wine',name:'키안티 클라시코',sub:'Chianti Classico DOCG 2021 · 레드 · 750ml',price:32000,desc:'체리와 허브, 단단한 탄닌의 토스카나 레드.',emoji:'🍷',color:'#6E1F2C',ink:'#EEDFC6'},
+  {id:'vermentino',cat:'wine',name:'베르멘티노',sub:'Vermentino di Toscana 2023 · 화이트 · 750ml',price:26000,desc:'레몬 껍질과 짭짤한 미네랄, 바다 냄새 나는 화이트.',emoji:'🥂',color:'#E3E6BF',ink:'#7A5D33'},
+  {id:'lambrusco',cat:'wine',name:'람브루스코',sub:'Lambrusco di Sorbara · 스파클링 레드 · 750ml',price:22000,desc:'가벼운 버블과 산딸기 향. 살짝 차갑게 마셔요.',emoji:'🍾',color:'#8C2F4A',ink:'#EEDFC6'}
+];
+const BY = {}; PRODUCTS.forEach(p => BY[p.id] = p);
+const PAIR = {
+  carbonara:[['soave','크리미한 노른자와 짭짤한 페코리노를 산도 있는 화이트가 깔끔하게 정리해요.'],['olive','요리 전 한두 알, 짭짤한 올리브가 입맛을 먼저 열어줘요.']],
+  bolognese:[['chianti','토마토 산미엔 산미로. 산지 궁합 그대로, 탄닌이 기름진 라구를 단단히 받쳐요.'],['parmigiano','다 끓인 라구 위에 갈아 올리면 감칠맛이 한 겹 더해져요.']],
+  vongole:[['vermentino','바지락의 짭짤한 바다 향에 레몬·미네랄 화이트가 그대로 맞물려요.'],['bruschetta','남은 조개 국물은 구운 빵으로 싹 닦아 드세요.']],
+  margherita:[['lambrusco','차갑게 칠링한 스파클링 레드가 치즈의 기름기를 버블로 씻어줘요.'],['olive','피자 굽는 10분 동안 집어먹기 좋아요.']],
+  prosciutto:[['lambrusco','짭짤한 지방을 산뜻한 버블이 씻어내는 에밀리아 지역 단짝이에요.'],['bruschetta','토마토 브루스케타 위에 한 장 얹으면 그대로 안티파스토.']],
+  parmigiano:[['chianti','숙성 치즈의 감칠맛이 레드의 탄닌을 둥글게 만들어줘요.'],['prosciutto','치즈 한 조각, 햄 한 장. 같은 동네 출신이라 실패가 없어요.']],
+  olive:[['vermentino','올리브의 짠맛과 해안 화이트의 미네랄이 서로를 살려요.'],['parmigiano','짠맛과 고소한 맛, 손이 멈추지 않는 조합.']],
+  bruschetta:[['soave','토마토·바질의 산뜻함엔 가볍고 꽃향 나는 화이트가 좋아요.'],['prosciutto','빵 위에 한 장 올리면 식전 요리가 완성돼요.']],
+  soave:[['carbonara','산도가 노른자 소스의 무게를 덜어주는, 벨라매치 첫 번째 매치예요.'],['parmigiano','남은 잔엔 치즈 한 조각이면 충분해요.']],
+  chianti:[['bolognese','같은 토마토·고기 문화권. 토스카나 레드엔 진한 라구가 정답이에요.'],['parmigiano','탄닌을 부드럽게 만드는 숙성 치즈.']],
+  vermentino:[['vongole','바다 향 화이트엔 조개 파스타. 레몬 즙 대신 와인이 산미를 채워요.'],['olive','해안가 테라스에서 마시는 기분.']],
+  lambrusco:[['margherita','이탈리아 사람들이 피자에 맥주 대신 고르는 스파클링 레드.'],['prosciutto','에밀리아 지역 그대로의 짝꿍.']]
+};
+const RESCUE = {
+  soave:{tip:'마개를 꼭 닫아 냉장 보관하면 2~3일은 향이 살아 있어요. 마시기 10분 전에 꺼내 두세요.',snacks:[['parmigiano','산뜻한 화이트에 고소한 숙성 치즈, 한 조각이면 다시 한 잔.'],['olive','냉장고에서 바로 꺼내도 되는 가장 쉬운 안주.']],menus:[['레몬 버터 새우','10분','버터에 새우를 굽고 남은 소아베 한 숟갈과 레몬즙으로 마무리.'],['토마토 카프레제','5분','토마토·모차렐라에 소금, 후추, 올리브유만.']]},
+  chianti:{tip:'레드는 냉장 보관 후 마시기 30분 전에 꺼내면 3~4일까지 괜찮아요.',snacks:[['parmigiano','탄닌을 둥글게 감싸주는 24개월 숙성 치즈.'],['prosciutto','짭짤한 햄 한 장이 과일 향을 끌어올려요.']],menus:[['와인 버섯 볶음','10분','버섯을 버터에 볶다가 키안티 반 컵을 졸여 소금 한 꼬집.'],['치즈 토스트','7분','식빵에 남은 치즈를 올려 굽고 후추를 듬뿍.']]},
+  vermentino:{tip:'산뜻함이 생명이라 2일 안에 드시는 게 좋아요. 꼭 냉장 보관하세요.',snacks:[['olive','바다 향 화이트에 짭짤한 올리브, 해안가 조합.'],['bruschetta','토마토 살사의 산미와 시트러스가 잘 맞아요.']],menus:[['감바스 알 아히요','12분','마늘·새우를 오일에 끓이고 베르멘티노 한 숟갈로 향을 올려요.'],['레몬 참치 파스타','15분','참치캔, 레몬 껍질, 파슬리. 와인을 소스에 살짝.']]},
+  lambrusco:{tip:'버블은 하루가 지나면 줄어들어요. 스파클링 스토퍼로 막아 냉장하면 1~2일 버텨요.',snacks:[['prosciutto','지방을 씻어내는 버블, 원래 고향이 같은 짝.'],['parmigiano','에밀리아 로마냐 출신끼리의 안전한 조합.']],menus:[['또띠아 피자','10분','또띠아에 토마토소스·치즈·햄을 올려 팬에 뚜껑 덮고 굽기.'],['베리 요거트 볼','3분','냉동 베리와 요거트, 꿀 한 바퀴. 디저트 와인처럼.']]}
+};
+const STORES = [
+  {id:'s1',name:'라 칸티나 성수점',addr:'서울 성동구 연무장길 (가상)',hours:'11:00–22:00'},
+  {id:'s2',name:'보테가 비노 연남점',addr:'서울 마포구 동교로 (가상)',hours:'12:00–23:00'},
+  {id:'s3',name:'셀라 디 루나 강남역점',addr:'서울 강남구 강남대로 (가상)',hours:'10:30–22:00'}
+];
+const DOW = ['일','월','화','수','목','금','토'];
+const won = n => n.toLocaleString('ko-KR') + '원';
+const ageOf = b => { const d = new Date(b), t = new Date(); if (isNaN(d)) return null; let a = t.getFullYear() - d.getFullYear(); const m = t.getMonth() - d.getMonth(); if (m < 0 || (m === 0 && t.getDate() < d.getDate())) a--; return a; };
+const ymd = d => `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+const EMPTY_SU = {name:'',birth:'',carrier:'SKT',phone:'',pw:'',agree:false,sent:false,code:'',input:'',verified:false,remain:0,err:''};
+
+class Component extends DCLogic {
+  state = {
+    view:'home', tab:'kit', uid:null, cart:{}, modal:null, pending:null, returnView:'home',
+    store:null, date:null, orders:[], notify:null, toast:null, cartErr:'', lastOrder:null,
+    lf:{phone:'',pw:'',err:''}, su:{...EMPTY_SU},
+    users:[
+      {name:'김벨라',birth:'1998-05-14',phone:'01012345678',pw:'1234',wines:[
+        {id:'soave',date:daysAgo(1),store:'라 칸티나 성수점'},
+        {id:'chianti',date:daysAgo(9),store:'보테가 비노 연남점'}]},
+      {name:'이하늘',birth:'2009-03-02',phone:'01098765432',pw:'1234',wines:[]}
+    ]
+  };
+  componentWillUnmount(){ clearInterval(this.timer); clearTimeout(this.tt); }
+  userOf(uid){ const u = this.state.users.find(x => x.phone === uid); if (!u) return null; const age = ageOf(u.birth); return {...u, age, adult: age >= 19}; }
+  go(view, extra){ this.setState({view, cartErr:'', ...(extra||{})}); try { window.scrollTo(0,0); } catch(e){} }
+  nav(view){ return e => { if (e && e.preventDefault) e.preventDefault(); this.go(view); }; }
+  showToast(msg){ clearTimeout(this.tt); this.setState({toast:msg}); this.tt = setTimeout(() => this.setState({toast:null}), 2800); }
+  setSu(p){ this.setState(s => ({su:{...s.su, ...p}})); }
+
+  addItems(ids, user){
+    const hasWine = ids.some(i => BY[i].cat === 'wine');
+    if (hasWine && !user) { this.setState(s => ({modal:{type:'gate'}, pending:ids, returnView:['login','signup'].includes(s.view) ? s.returnView : s.view})); return; }
+    let add = ids, note = '';
+    if (hasWine && !user.adult) { add = ids.filter(i => BY[i].cat !== 'wine'); note = ' · 와인은 만 19세 이상만 구매할 수 있어 제외했어요'; }
+    this.setState(s => { const cart = {...s.cart}; add.forEach(i => cart[i] = (cart[i]||0) + 1); return {cart, modal:null}; });
+    if (!add.length) { this.showToast('만 19세 미만 회원은 와인을 구매할 수 없어요'); return; }
+    this.showToast(`${BY[add[0]].name}${add.length > 1 ? ` 외 ${add.length-1}개` : ''}를 장바구니에 담았어요${note}`);
+  }
+  pairIds(id, user){
+    let list = (PAIR[id]||[]);
+    if (user && !user.adult) list = list.filter(([pid]) => BY[pid].cat !== 'wine');
+    return list;
+  }
+  loginAs(u){
+    const {pending, returnView} = this.state;
+    const back = ['login','signup'].includes(returnView) ? 'home' : (returnView || 'home');
+    clearInterval(this.timer);
+    this.setState({uid:u.phone, pending:null, lf:{phone:'',pw:'',err:''}, su:{...EMPTY_SU}});
+    const full = this.userOf(u.phone) || {...u, adult: ageOf(u.birth) >= 19};
+    if (pending) { this.go(back === 'home' ? 'italy' : back); this.addItems(pending, full); }
+    else { this.go(back); this.showToast(`${u.name}님, 오늘 저녁도 잘 맞춰드릴게요`); }
+  }
+  openLoginView(view){
+    return e => { if (e && e.preventDefault) e.preventDefault(); this.setState(s => ({returnView:['login','signup'].includes(s.view) ? s.returnView : s.view})); this.go(view); };
+  }
+
+  renderVals(){
+    const s = this.state, user = this.userOf(s.uid);
+    const stop = e => e.stopPropagation();
+    const closeModal = () => this.setState({modal:null});
+    const field = (k, key, fn) => e => { const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; const val = fn ? fn(v) : v; if (k === 'lf') this.setState(st => ({lf:{...st.lf, [key]:val, err:''}})); else this.setSu({[key]:val, err:''}); };
+    const digits = n => v => v.replace(/\D/g,'').slice(0,n);
+    const resetCode = key => v => { if (s.su.sent && !s.su.verified) {} return v; };
+    const h = {
+      lfPhone: field('lf','phone',digits(11)), lfPw: field('lf','pw'),
+      suName: field('su','name'), suBirth: e => { clearInterval(this.timer); this.setSu({birth:e.target.value, sent:false, verified:false, err:''}); },
+      suCarrier: field('su','carrier'), suPhone: e => { clearInterval(this.timer); this.setSu({phone:digits(11)(e.target.value), sent:false, verified:false, err:''}); },
+      suInput: field('su','input',digits(6)), suPw: field('su','pw'), suAgree: field('su','agree')
+    };
+    const views = ['home','italy','soon','login','signup','cart','done','my'];
+    const v = {}; views.forEach(k => v[k] = s.view === k);
+
+    const product = p => {
+      const blocked = p.cat === 'wine' && user && !user.adult;
+      return {...p, isWine:p.cat === 'wine', priceLabel:won(p.price), blocked, canBuy:!blocked, ink:p.ink || '#2B2226',
+        open: () => { if (blocked) { this.showToast('만 19세 미만 회원은 와인을 구매할 수 없어요'); return; } this.setState({modal:{type:'pair', id:p.id}}); }};
+    };
+    const products = PRODUCTS.filter(p => p.cat === s.tab).map(product);
+    const tabs = [['kit','밀키트'],['snack','안주'],['wine','와인']].map(([k,l]) => ({label:l, count:PRODUCTS.filter(p => p.cat === k).length,
+      color: s.tab === k ? '#5E1A26' : 'color-mix(in srgb,#2B2226 55%,transparent)', border: s.tab === k ? '#5E1A26' : 'transparent', pick: () => this.setState({tab:k})}));
+    const matches = [['carbonara','soave'],['bolognese','chianti'],['vongole','vermentino'],['margherita','lambrusco']].map(([a,b],i) => ({
+      no:String(i+1).padStart(2,'0'), a:BY[a], b:BY[b], reason:PAIR[a][0][1], open: () => this.setState({modal:{type:'pair', id:a}})}));
+
+    let pair = null;
+    if (s.modal && s.modal.type === 'pair') {
+      const main = BY[s.modal.id];
+      const list = this.pairIds(main.id, user);
+      const items = list.map(([pid, reason]) => ({...BY[pid], reason, isWine:BY[pid].cat === 'wine', priceLabel:won(BY[pid].price)}));
+      const allIds = [main.id, ...list.map(x => x[0])];
+      const anyWine = allIds.some(i => BY[i].cat === 'wine');
+      let note = '';
+      if (!user && anyWine) note = main.cat === 'wine' ? '와인은 성인 인증 회원만 담을 수 있어요. 어떤 버튼을 눌러도 로그인 후 이어서 담아드려요.' : '와인은 성인 인증 회원만 담을 수 있어요. [같이 담기]를 누르면 로그인 후 이어서 담아드려요.';
+      if (user && !user.adult && (PAIR[main.id]||[]).some(([pid]) => BY[pid].cat === 'wine')) note = '만 19세 미만 회원님께는 와인 대신 어울리는 안주를 추천해요.';
+      pair = {main:{...main, priceLabel:won(main.price)}, items, note, totalLabel: won(allIds.reduce((t,i) => t + BY[i].price, 0))};
+      pair._all = allIds;
+    }
+
+    let rescue = null;
+    if (s.modal && s.modal.type === 'rescue') {
+      const r = RESCUE[s.modal.id];
+      rescue = {wine:BY[s.modal.id], tip:r.tip,
+        snacks:r.snacks.map(([id,reason]) => ({...BY[id], reason, priceLabel:won(BY[id].price), add: () => this.addItems([id], user)})),
+        menus:r.menus.map(([name,time,how]) => ({name,time,how}))};
+    }
+
+    const lines = Object.entries(s.cart).filter(([,q]) => q > 0).map(([id,q]) => {
+      const p = BY[id];
+      const setQ = n => this.setState(st => { const cart = {...st.cart}; if (n <= 0) delete cart[id]; else cart[id] = n; return {cart, cartErr:''}; });
+      return {...p, qty:q, priceLabel:won(p.price * q), sumN:p.price * q, inc: () => setQ(q+1), dec: () => setQ(q-1), remove: () => setQ(0)};
+    });
+    const shipItems = lines.filter(l => l.cat !== 'wine'), pickItems = lines.filter(l => l.cat === 'wine');
+    const shipSub = shipItems.reduce((t,l) => t + l.sumN, 0), pickSub = pickItems.reduce((t,l) => t + l.sumN, 0);
+    const shipFee = shipSub === 0 || shipSub >= 40000 ? 0 : 3000;
+    const total = shipSub + shipFee + pickSub;
+    const cartCount = lines.reduce((t,l) => t + l.qty, 0);
+    const stores = STORES.map(st => ({...st, checked: s.store === st.id, border: s.store === st.id ? '#5E1A26' : 'var(--color-divider)', bg: s.store === st.id ? '#F7ECEE' : 'transparent', pick: () => this.setState({store:st.id, cartErr:''})}));
+    const dates = Array.from({length:7}, (_,i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); const key = ymd(d);
+      return {key, label:`${d.getMonth()+1}.${d.getDate()}`, dow: i === 0 ? '내일' : DOW[d.getDay()], cls: s.date === key ? 'btn btn-primary' : 'btn btn-secondary', pick: () => this.setState({date:key, cartErr:''})}; });
+
+    const placeOrder = () => {
+      if (!lines.length) return;
+      if (pickItems.length && (!s.store || !s.date)) { this.setState({cartErr:'와인 픽업 매장과 날짜를 선택해주세요'}); return; }
+      const st = STORES.find(x => x.id === s.store);
+      const dObj = dates.find(d => d.key === s.date);
+      const now = new Date();
+      const order = {
+        no:`BM${ymd(now).replace(/\./g,'')}-${Math.floor(1000 + Math.random()*9000)}`, uid:s.uid,
+        ship:shipItems.map(l => ({name:l.name, qty:l.qty, sum:won(l.sumN)})), pick:pickItems.map(l => ({name:l.name, qty:l.qty, sum:won(l.sumN)})),
+        hasShip:shipItems.length > 0, hasPick:pickItems.length > 0,
+        storeName: st ? st.name : '', storeAddr: st ? st.addr : '', dateLabel: dObj ? `${dObj.label} (${dObj.dow}) 픽업` : '',
+        totalLabel:won(total), summary: `${lines[0].name}${lines.length > 1 ? ` 외 ${lines.length-1}건` : ''}`
+      };
+      this.setState(prev => ({
+        orders:[order, ...prev.orders], lastOrder:order, cart:{}, store:null, date:null,
+        users: prev.uid && pickItems.length ? prev.users.map(u => u.phone !== prev.uid ? u : {...u, wines:[...pickItems.map(l => ({id:l.id, date:(dObj ? s.date : ymd(now)) + ' 픽업 예정', store:st.name})), ...u.wines]}) : prev.users
+      }));
+      this.go('done');
+    };
+
+    const su = s.su, suAge = ageOf(su.birth);
+    const sendCode = () => {
+      if (!su.name.trim()) return this.setSu({err:'이름을 입력해주세요'});
+      if (suAge === null || suAge < 0) return this.setSu({err:'생년월일을 확인해주세요'});
+      if (!/^01\d{8,9}$/.test(su.phone)) return this.setSu({err:'휴대폰 번호를 확인해주세요'});
+      if (s.users.some(u => u.phone === su.phone)) return this.setSu({err:'이미 가입된 번호예요. 로그인해주세요'});
+      const code = String(Math.floor(100000 + Math.random()*900000));
+      this.setSu({sent:true, code, input:'', verified:false, remain:180, err:''});
+      clearInterval(this.timer);
+      this.timer = setInterval(() => { const r = this.state.su.remain - 1; if (r <= 0) { clearInterval(this.timer); this.setSu({remain:0}); } else this.setSu({remain:r}); }, 1000);
+    };
+    const verifyCode = () => {
+      if (su.remain <= 0) return this.setSu({err:'인증 시간이 지났어요. 인증번호를 다시 받아주세요'});
+      if (su.input !== su.code) return this.setSu({err:'인증번호가 일치하지 않아요'});
+      clearInterval(this.timer); this.setSu({verified:true, err:''});
+    };
+    const doSignup = () => {
+      if (!su.verified) return this.setSu({err:'휴대폰 본인인증을 먼저 완료해주세요'});
+      if (su.pw.length < 4) return this.setSu({err:'비밀번호를 4자 이상 입력해주세요'});
+      if (!su.agree) return this.setSu({err:'필수 약관에 동의해주세요'});
+      const nu = {name:su.name.trim(), birth:su.birth, phone:su.phone, pw:su.pw, wines:[]};
+      this.setState(st => ({users:[...st.users, nu]}), () => {
+        this.loginAs(nu);
+        if (!this.state.pending && suAge < 19) this.showToast('가입 완료! 만 19세 미만은 와인 구매가 제한돼요');
+        else if (!s.pending) this.showToast(`가입 완료! ${nu.name}님, 환영해요`);
+      });
+    };
+    const doLogin = () => {
+      const u = s.users.find(x => x.phone === s.lf.phone && x.pw === s.lf.pw);
+      if (!u) { this.setState(st => ({lf:{...st.lf, err:'휴대폰 번호 또는 비밀번호가 맞지 않아요'}})); return; }
+      this.loginAs(u);
+    };
+
+    const wines = user ? user.wines : [];
+    const wineHistory = wines.map(w => ({...BY[w.id], date:w.date, store:w.store, rescue: () => this.setState({modal:{type:'rescue', id:w.id}})}));
+    const nw = wines[0] ? BY[wines[0].id] : null;
+    const notify = s.notify && nw ? {when:'2일 후 오후 7:30', title:`어제 연 ${nw.name}, 남았다면 이 안주 어때요?`,
+      body:`${BY[RESCUE[nw.id].snacks[0][0]].name} 한 조각이면 남은 ${nw.name}이(가) 다시 살아나요. 10분 메뉴도 준비했어요.`} : null;
+    const order = s.lastOrder || {ship:[], pick:[]};
+    const pendingNames = (s.pending || []).map(i => BY[i].name);
+    const sm = s.modal ? s.modal.type : '';
+
+    return {
+      v, h, stop, closeModal, products, tabs, matches, pair, rescue, stores, dates, order, notify, su, lf:s.lf,
+      m:{pair: sm === 'pair' && !!pair, gate: sm === 'gate', rescue: sm === 'rescue' && !!rescue},
+      loggedIn: !!user, loggedOut: !user, userName: user ? user.name : '', isAdult: !!(user && user.adult), isMinor: !!(user && !user.adult),
+      adultTag: user ? (user.adult ? `만 ${user.age}세 · 와인 구매 가능` : `만 ${user.age}세 · 와인 구매 제한`) : '',
+      cartCount, isWineTab: s.tab === 'wine',
+      navBorder:{italy: s.view === 'italy' ? '#5E1A26' : 'transparent', france: s.view === 'soon' && s.soon === 'fr' ? '#5E1A26' : 'transparent', australia: s.view === 'soon' && s.soon === 'au' ? '#5E1A26' : 'transparent'},
+      soon: s.soon === 'au' ? {title:'호주관', line:'바로사 밸리 쉬라즈와 바비큐 밀키트를 준비하고 있어요.'} : {title:'프랑스관', line:'부르고뉴 뵈프 부르기뇽과 피노 누아 매치를 준비하고 있어요.'},
+      goHome: this.nav('home'), goItaly: this.nav('italy'),
+      goFrance: e => { e && e.preventDefault && e.preventDefault(); this.go('soon', {soon:'fr'}); },
+      goAustralia: e => { e && e.preventDefault && e.preventDefault(); this.go('soon', {soon:'au'}); },
+      openLogin: this.openLoginView('login'), openSignup: this.openLoginView('signup'),
+      openMy: e => { e && e.preventDefault && e.preventDefault(); user ? this.go('my') : this.openLoginView('login')(); },
+      openCart: () => this.go('cart'),
+      openHeroMatch: () => this.setState({modal:{type:'pair', id:'carbonara'}}),
+      pairAll: () => pair && this.addItems(pair._all, user),
+      pairSkip: () => pair && this.addItems([pair.main.id], user),
+      gateLogin: () => this.go('login', {modal:null}),
+      hasPending: pendingNames.length > 0, pendingLabel: pendingNames.length ? `${pendingNames[0]}${pendingNames.length > 1 ? ` 외 ${pendingNames.length-1}개` : ''}` : '',
+      doLogin, loginKey: e => { if (e.key === 'Enter') doLogin(); },
+      demoAdult: () => this.loginAs(s.users[0]), demoMinor: () => this.loginAs(s.users[1]),
+      todayISO: new Date().toISOString().slice(0,10),
+      sendCode, verifyCode, doSignup, autoFill: () => this.setSu({input:su.code, err:''}),
+      sendLabel: su.verified ? '인증 완료' : su.sent ? '인증번호 다시 받기' : '인증번호 받기', suLocked: su.verified,
+      smsShown: su.sent && !su.verified, codeStage: su.sent && !su.verified,
+      remainLabel: su.remain > 0 ? `${Math.floor(su.remain/60)}:${String(su.remain%60).padStart(2,'0')}` : '시간 만료',
+      suAge: suAge === null ? '' : suAge, ageNote: suAge >= 19 ? '성인 인증이 완료돼 와인을 구매할 수 있어요.' : '만 19세 미만은 가입할 수 있지만 와인은 구매할 수 없어요.',
+      signupDisabled: !su.verified,
+      cartEmpty: lines.length === 0, cartFilled: lines.length > 0, shipItems, pickItems, shipEmpty: !shipItems.length, pickEmpty: !pickItems.length, pickFilled: pickItems.length > 0,
+      shipSubLabel: won(shipSub), shipFeeLabel: shipFee ? won(shipFee) : '무료', pickSubLabel: won(pickSub), totalLabel: won(total), cartErr: s.cartErr, placeOrder,
+      logout: () => { this.setState(st => { const cart = {}; Object.entries(st.cart).forEach(([id,q]) => { if (BY[id].cat !== 'wine') cart[id] = q; }); return {uid:null, cart, notify:null}; }); this.go('home'); this.showToast('로그아웃했어요'); },
+      wineHistory, noWines: wines.length === 0,
+      myOrders: s.orders.filter(o => o.uid === s.uid), noOrders: !s.orders.some(o => o.uid === s.uid),
+      notifyOn: !!notify, previewNotify: () => { this.setState({notify:null}); setTimeout(() => this.setState({notify:true}), 60); },
+      closeNotify: () => this.setState({notify:null}), notifyOpen: () => nw && this.setState({notify:null, modal:{type:'rescue', id:nw.id}}),
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
